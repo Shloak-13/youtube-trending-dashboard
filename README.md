@@ -10,6 +10,14 @@ This dashboard analyzes US YouTube trending video data (2017-2018, ~40,000 rows)
 - Nonprofits & Activism leads in average comment count despite lower view counts
 - Strong negative correlation between avg views and engagement rate — mega-channels have lower engagement rates
 
+## Skills Demonstrated
+- Data modeling in Power BI (relationships, calculated columns)
+- DAX measures: Avg Views, Avg Engagement Rate, Avg Days to Trend, Top Category, Min Days to Trend
+- Power Query data transformation and column type management
+- Multi-page dashboard design with cross-visual consistency
+- Visual-level Top N filtering and aggregation customization
+- Deriving time intelligence features (Day of Week) from date columns
+
 ## Dashboard Pages
 
 ### 1. Overview
