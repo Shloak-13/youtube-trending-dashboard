@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "aa11bb22cc33dd44ee5a",
+  "position": {
+    "x": 650,
+    "y": 180,
+    "z": 6,
+    "height": 500,
+    "width": 610
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "yt_clean"
+                    }
+                  },
+                  "Property": "trending_date"
+                }
+              },
+              "queryRef": "yt_clean.trending_date",
+              "nativeQueryRef": "trending_date",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "yt_clean"
+                        }
+                      },
+                      "Property": "video_id"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(yt_clean.video_id)",
+              "nativeQueryRef": "Count of video_id"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

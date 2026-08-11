@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "aa11bb22cc33dd44ee55",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 1,
+    "height": 140,
+    "width": 290
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "yt_clean"
+                    }
+                  },
+                  "Property": "Avg Views"
+                }
+              },
+              "queryRef": "yt_clean.Avg Views",
+              "nativeQueryRef": "Avg Views"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

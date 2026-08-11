@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "bb22cc33dd44ee55ff68",
+  "position": {
+    "x": 20,
+    "y": 500,
+    "z": 3,
+    "height": 200,
+    "width": 1240
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "yt_clean"
+                    }
+                  },
+                  "Property": "channel_title"
+                }
+              },
+              "queryRef": "yt_clean.channel_title",
+              "nativeQueryRef": "channel_title",
+              "active": true
+            }
+          ]
+        },
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "yt_clean"
+                    }
+                  },
+                  "Property": "channel_title"
+                }
+              },
+              "queryRef": "yt_clean.channel_title",
+              "nativeQueryRef": "channel_title"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "yt_clean"
+                    }
+                  },
+                  "Property": "Avg Views"
+                }
+              },
+              "queryRef": "yt_clean.Avg Views",
+              "nativeQueryRef": "Avg Views",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "yt_clean"
+                    }
+                  },
+                  "Property": "Avg Engagement Rate"
+                }
+              },
+              "queryRef": "yt_clean.Avg Engagement Rate",
+              "nativeQueryRef": "Avg Engagement Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Engagement vs Views by Channel'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "137aef5064457823e874",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "yt_clean"
+              }
+            },
+            "Property": "Avg Views"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "65cc82b0bb0006113281",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "yt_clean"
+              }
+            },
+            "Property": "Avg Engagement Rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "25628e80b911840a96ce",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "yt_clean"
+              }
+            },
+            "Property": "channel_title"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

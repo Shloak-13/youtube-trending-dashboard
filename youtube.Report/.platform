@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "youtube"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6afd952d-9cf7-4b92-9e27-c09340e4ffe6"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "cc33dd44ee55ff6600ab",
+  "position": {
+    "x": 650,
+    "y": 20,
+    "z": 2,
+    "height": 460,
+    "width": 610
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "yt_clean"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "yt_clean.category",
+              "nativeQueryRef": "category",
+              "active": true
+            }
+          ]
+        },
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "yt_clean"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "yt_clean.category",
+              "nativeQueryRef": "category"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "yt_clean"
+                    }
+                  },
+                  "Property": "Avg Views"
+                }
+              },
+              "queryRef": "yt_clean.Avg Views",
+              "nativeQueryRef": "Avg Views",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "yt_clean"
+                        }
+                      },
+                      "Property": "likes"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Average(yt_clean.likes)",
+              "nativeQueryRef": "Average of likes"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Avg Views vs Avg Likes by Category'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8e72d9b9dc05354e93da",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "yt_clean"
+              }
+            },
+            "Property": "Avg Views"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bf30986017a0731084d7",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "yt_clean"
+                  }
+                },
+                "Property": "likes"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "09aa222ba150973070ba",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "yt_clean"
+              }
+            },
+            "Property": "category"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

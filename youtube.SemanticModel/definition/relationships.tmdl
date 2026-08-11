@@ -1,0 +1,10 @@
+relationship 5f551811-55a9-4525-8fc7-24acc85db509
+	joinOnDateBehavior: datePartOnly
+	fromColumn: yt_clean.trending_date
+	toColumn: LocalDateTable_36e2c8f4-405f-4bab-ab3f-8d45a5d46585.Date
+
+relationship 48d65712-7fdb-40ae-8e7f-68e48b92c957
+	joinOnDateBehavior: datePartOnly
+	fromColumn: yt_clean.publish_time
+	toColumn: LocalDateTable_be651c4a-453a-4095-98ed-d43ee781f5b2.Date
+

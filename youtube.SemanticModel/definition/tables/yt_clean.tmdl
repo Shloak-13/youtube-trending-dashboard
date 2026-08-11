@@ -1,0 +1,223 @@
+table yt_clean
+	lineageTag: be4d5984-30fe-401b-ab58-810bcfea2abc
+
+	measure 'Avg Views' = AVERAGE(yt_clean[views])
+		formatString: #,0
+		lineageTag: 2ff81ba7-71ec-45b4-b46e-8fb7a17e40ac
+
+	measure 'Avg Engagement Rate' = AVERAGE(yt_clean[engagement_rate])
+		formatString: 0.00%
+		lineageTag: 7a91a726-3e3d-4adc-aea6-d9ded7a987ad
+
+	measure 'Avg Days to Trend' = AVERAGE(yt_clean[days_to_trend])
+		formatString: 0.0
+		lineageTag: 12032fa7-5b28-4703-884b-2ce7b4e29483
+
+	measure 'Top Category' =
+			VAR SummaryTable =
+			    SUMMARIZE(yt_clean, yt_clean[category], "TotalViews", SUM(yt_clean[views]))
+			VAR TopCat =
+			    TOPN(1, SummaryTable, [TotalViews], DESC)
+			RETURN
+			    MAXX(TopCat, yt_clean[category])
+		lineageTag: 9af86c90-aabf-4595-8076-811954a473b9
+
+	measure 'Min Days to Trend' = MIN(yt_clean[days_to_trend])
+		formatString: 0
+		lineageTag: 73a697d1-02a7-4be9-b961-aae70f6c77e2
+
+	column video_id
+		dataType: string
+		lineageTag: 0666f710-0181-4924-9eac-2bcc0f064e1d
+		summarizeBy: none
+		sourceColumn: video_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column trending_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b584a20c-4b7a-41a3-a1df-d3dca133147f
+		summarizeBy: none
+		sourceColumn: trending_date
+
+		variation Variation
+			isDefault
+			relationship: 5f551811-55a9-4525-8fc7-24acc85db509
+			defaultHierarchy: LocalDateTable_36e2c8f4-405f-4bab-ab3f-8d45a5d46585.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column title
+		dataType: string
+		lineageTag: 340319d3-3b14-4bfc-a360-5ba922ca8972
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_title
+		dataType: string
+		lineageTag: a8fc110f-b169-4cec-a364-3a5ed976bc83
+		summarizeBy: none
+		sourceColumn: channel_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 153f88b5-97dd-4184-b536-def1e1556606
+		summarizeBy: sum
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column publish_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dc6f2df1-3201-4ae2-861d-09e136e7dba2
+		summarizeBy: none
+		sourceColumn: publish_time
+
+		variation Variation
+			isDefault
+			relationship: 48d65712-7fdb-40ae-8e7f-68e48b92c957
+			defaultHierarchy: LocalDateTable_be651c4a-453a-4095-98ed-d43ee781f5b2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column tags
+		dataType: string
+		lineageTag: fc3ee929-5f81-4cd2-a8c1-7ef69c358eca
+		summarizeBy: none
+		sourceColumn: tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column views
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cb5cbaf-e289-49bd-bf5a-5ba3dc9b8099
+		summarizeBy: sum
+		sourceColumn: views
+
+		annotation SummarizationSetBy = Automatic
+
+	column likes
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c876454-f576-4dc7-8aa6-c0f8797f048a
+		summarizeBy: sum
+		sourceColumn: likes
+
+		annotation SummarizationSetBy = Automatic
+
+	column dislikes
+		dataType: int64
+		formatString: 0
+		lineageTag: 25c51073-3265-4ba0-8b5d-5f20a5c2dfd0
+		summarizeBy: sum
+		sourceColumn: dislikes
+
+		annotation SummarizationSetBy = Automatic
+
+	column comment_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 52bfa87d-3bc5-4164-9314-ac5c9c403640
+		summarizeBy: sum
+		sourceColumn: comment_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column thumbnail_link
+		dataType: string
+		lineageTag: fb4b0135-ec60-4ce0-b9e8-e5b2cb56417c
+		summarizeBy: none
+		sourceColumn: thumbnail_link
+
+		annotation SummarizationSetBy = Automatic
+
+	column comments_disabled
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 213d6572-c06a-4748-a97f-dc09ed7871aa
+		summarizeBy: none
+		sourceColumn: comments_disabled
+
+		annotation SummarizationSetBy = Automatic
+
+	column ratings_disabled
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3b70b8cd-a6f2-490e-8237-65fad3d4506e
+		summarizeBy: none
+		sourceColumn: ratings_disabled
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_error_or_removed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: be1b1b61-0ed1-4cd8-bf09-0adff09c1822
+		summarizeBy: none
+		sourceColumn: video_error_or_removed
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 04914ce6-b079-44d4-a1a1-c0d141bbfedc
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 464f1fc1-a97d-4eab-a2bf-a683f9ba0e47
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_to_trend
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a30daa0-996d-41d5-a532-f6e156e26907
+		summarizeBy: sum
+		sourceColumn: days_to_trend
+
+		annotation SummarizationSetBy = Automatic
+
+	column engagement_rate
+		dataType: double
+		lineageTag: 5faaacae-700b-4539-b0dc-621568f82f1f
+		summarizeBy: sum
+		sourceColumn: engagement_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Day of Week' = FORMAT(yt_clean[trending_date], "dddd")
+		lineageTag: 5b712166-aba0-4739-8fbd-9cdb9fec40b9
+
+	partition yt_clean = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\shloa\Downloads\yt_clean.xlsx"), null, true),
+				    yt_clean_Sheet = Source{[Item="yt_clean",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(yt_clean_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"video_id", type text}, {"trending_date", type date}, {"title", type text}, {"channel_title", type text}, {"category_id", Int64.Type}, {"publish_time", type datetime}, {"tags", type text}, {"views", Int64.Type}, {"likes", Int64.Type}, {"dislikes", Int64.Type}, {"comment_count", Int64.Type}, {"thumbnail_link", type text}, {"comments_disabled", type logical}, {"ratings_disabled", type logical}, {"video_error_or_removed", type logical}, {"description", type text}, {"category", type text}, {"days_to_trend", Int64.Type}, {"engagement_rate", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
